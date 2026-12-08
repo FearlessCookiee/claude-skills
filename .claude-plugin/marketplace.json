@@ -1,0 +1,19 @@
+{
+  "name": "fearlesscookiee-skills",
+  "owner": {
+    "name": "Yuliya Orlyanska"
+  },
+  "metadata": {
+    "description": "Claude skills for solo founders running many projects at once.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "project-hub",
+      "description": "One hub for all your projects, chats and scheduled tasks: a living dashboard, a log per project, a daily collector and a check-before-you-say-no habit.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./project-hub"]
+    }
+  ]
+}
