@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Claude skills for solo founders running many projects at once.",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
@@ -13,7 +13,27 @@
       "description": "One hub for all your projects, chats and scheduled tasks: a living dashboard, a log per project, a daily collector and a check-before-you-say-no habit.",
       "source": "./",
       "strict": false,
-      "skills": ["./project-hub"]
+      "skills": [
+        "./project-hub"
+      ]
+    },
+    {
+      "name": "supervisor",
+      "description": "A short \"what we didn't ask\" block at the end of big steps and before risky changes.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./supervisor"
+      ]
+    },
+    {
+      "name": "idea-analyst",
+      "description": "An honest filter for new ideas: park, 8-point review, forecast and verdict.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./idea-analyst"
+      ]
     }
   ]
 }
