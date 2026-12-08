@@ -2,11 +2,13 @@
 
 **Claude skills for solo founders running many projects at once.**
 
-You work with Claude across several projects, dozens of chats and a few scheduled tasks. Each chat sees only itself, so work done in one chat is invisible in the next, reports land where nobody looks, and Claude sometimes says "that doesn't exist" about something you built last week. These skills fix that.
+You work with Claude across several projects, dozens of chats and a few scheduled tasks. Each chat sees only itself, so work done in one chat is invisible in the next, reports land where nobody looks, and Claude sometimes says "that doesn't exist" about something you built last week. These skills fix that, and help you decide what to work on next.
 
 | Skill | What it does |
 |---|---|
 | [project-hub](./project-hub/SKILL.md) | One hub for all your projects, chats and scheduled tasks: a living dashboard, a short log per project, a daily collector that gathers everything into the hub, and a "check before you say no" habit. |
+| [supervisor](./supervisor/SKILL.md) | A short "what we didn't ask" block at the end of big steps and before risky changes: rollback, security, money, side effects. Three points at most, plus the question to ask yourself next time. |
+| [idea-analyst](./idea-analyst/SKILL.md) | An honest filter for new ideas: park it for a week, then an 8-point review with a 1–3 year forecast and one of four verdicts, including "return later" with a clear signal. |
 
 ## Before and after
 
@@ -33,15 +35,17 @@ npx skills add FearlessCookiee/claude-skills
 ```
 /plugin marketplace add FearlessCookiee/claude-skills
 /plugin install project-hub@fearlesscookiee-skills
+/plugin install supervisor@fearlesscookiee-skills
+/plugin install idea-analyst@fearlesscookiee-skills
 ```
 
 **By hand:** copy the skill folder into `~/.claude/skills/`
 ```
 git clone https://github.com/FearlessCookiee/claude-skills.git
-cp -r claude-skills/project-hub ~/.claude/skills/
+cp -r claude-skills/project-hub claude-skills/supervisor claude-skills/idea-analyst ~/.claude/skills/
 ```
 
-**Claude.ai / Claude app:** zip the `project-hub` folder and upload it in Settings → Capabilities → Skills.
+**Claude.ai / Claude app:** zip a skill folder (for example `project-hub`) and upload it in Settings → Capabilities → Skills.
 
 Then just tell Claude: *"My work is scattered across projects — set up a project hub."*
 
