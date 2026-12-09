@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Claude skills for solo founders running many projects at once.",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "plugins": [
     {
@@ -33,6 +33,15 @@
       "strict": false,
       "skills": [
         "./idea-analyst"
+      ]
+        },
+    {
+      "name": "free-google-photos",
+      "description": "Free up Google storage: Takeout export, sort by year, verify, then bulk-delete from Google Photos by date.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./free-google-photos"
       ]
     }
   ]
