@@ -58,7 +58,10 @@ Know before you start:
 - Google Photos has no API for deleting, so it is done in the browser. This skill ships `scripts/gphotos_bulk_delete.py` (Python + Playwright): it opens Chrome with its own profile (the user signs in once), finds the date boundary in the timeline, selects the range with Shift+click and moves it to Trash. Dry run by default; it deletes only with `--yes` plus typing `DELETE`.
   - `python gphotos_bulk_delete.py --before 2016-01-01` (dry run: count everything older than 2016)
   - `python gphotos_bulk_delete.py --from 2015-01-01 --before 2016-01-01 --yes` (one year)
+  - `python gphotos_bulk_delete.py --before 2016-01-01 --yes --batch 1000 --expect -1` (large libraries: about 1,000 items per batch, unattended, stops when fewer than 50 are left)
+  - `--expect N` = delete only if the selection matches the dry-run count N (small tolerance).
   - Needs `pip install playwright` and Google Chrome. Keep the `.profile` folder private: it holds the Google sign-in.
+- **Never trust "done" without checking.** The script clicks Google's confirmation buttons and then waits for the selection bar to disappear; if it doesn't, it stops and says the delete was NOT confirmed. After each batch, also check by eye: the photos are gone from the timeline and present in Trash. An earlier version reported success without confirming, so verifying is part of the job.
 - Deleted items stay in **Trash for 60 days**; space is freed only after Trash is emptied. Empty it last, after one more check.
 
 How to run it:

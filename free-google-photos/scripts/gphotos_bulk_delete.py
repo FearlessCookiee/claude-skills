@@ -55,7 +55,7 @@ JS_TILES = """() => [...document.querySelectorAll('[role=checkbox]')].map((e,i)=
   const r=e.getBoundingClientRect(); return {i, label:e.getAttribute('aria-label')||'', top:r.top, left:r.left,
   w:r.width, checked:e.getAttribute('aria-checked')}}).filter(t=>t.top>-50 && t.top<innerHeight+50 && t.w>0)"""
 
-JS_FIND_SCROLLER = """() => { const c=[...document.querySelectorAll('*')].find(e=>e.scrollHeight>5e5&&e.clientHeight<4000&&e.clientHeight>200);
+JS_FIND_SCROLLER = """() => { const c=[...document.querySelectorAll('*')].find(e=>e.scrollHeight>5e5&&e.clientHeight<20000&&e.clientHeight>200);
   window.__c=c; return c? [c.scrollHeight,c.clientHeight]:null }"""
 
 
@@ -139,6 +139,11 @@ def main():
     ap.add_argument("--before", required=True, help="delete items taken BEFORE this date (YYYY-MM-DD)")
     ap.add_argument("--from", dest="from_", help="only items on/after this date (YYYY-MM-DD); default: the oldest item")
     ap.add_argument("--yes", action="store_true", help="really move to trash (otherwise dry run)")
+    ap.add_argument("--expect", type=int, default=None,
+                    help="non-interactive confirmation: delete only if exactly this many items end up selected "
+                         "(use the number shown by a dry run)")
+    ap.add_argument("--batch", type=int, default=0,
+                    help="select/delete in batches of about this many items (progress is kept after every batch)")
     ap.add_argument("--profile", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), ".profile"),
                     help="browser profile folder (kept out of git); sign in to Google here once")
     ap.add_argument("--chrome", default=None, help="path to chrome.exe (default: Playwright's 'chrome' channel)")
@@ -147,7 +152,7 @@ def main():
     start = dt.date.fromisoformat(a.from_) if a.from_ else None
 
     with sync_playwright() as pw:
-        kw = dict(user_data_dir=a.profile, headless=False, viewport={"width": 1400, "height": 900},
+        kw = dict(user_data_dir=a.profile, headless=False, viewport={"width": 2400, "height": 7000},
                   ignore_default_args=["--enable-automation"], args=["--disable-blink-features=AutomationControlled"])
         if a.chrome:
             kw["executable_path"] = a.chrome
@@ -170,80 +175,134 @@ def main():
             sys.exit("Timed out waiting for the Google Photos timeline.")
         page.wait_for_timeout(3000)
         ph = Photos(page)
+        # A very tall (emulated) viewport makes Google Photos render ~200+ tiles per screen: ~10x faster scrolling.
+        STEP = int(page.evaluate("() => window.__c.clientHeight") * 0.8)
 
-        # 1) anchor = the newest item older than the cutoff.
-        #    Coarse binary search, then a careful linear scan downward from a safely-newer position.
-        y = ph.find_boundary_y(cutoff)
-        y = max(0, y - 4000)
-        anchor = None
-        for _ in range(60):
-            ph.scroll_to(y)
-            ts = sorted(ph.tiles(), key=lambda t: (t["top"], t["left"]))
-            old = [t for t in ts if t["date"] < cutoff]
-            if old:
-                anchor = old[0]
-                # everything listed before it must be on/after the cutoff
-                if any(t["date"] < cutoff for t in ts[: ts.index(anchor)]):
-                    sys.exit("Timeline order looks inconsistent near the cutoff; nothing selected.")
-                break
-            y += 500
-        if not anchor:
-            sys.exit("Could not locate the cutoff in the timeline; nothing selected.")
-        print(f"First item to delete: {anchor['label']}")
-        real_click(page, anchor)
-        n_prev = selected_count(page)
-
-        # 2) extend the selection downward (to older items) with real Shift+clicks, one screen-chunk at a time,
-        #    so the anchor is never lost on a huge scroll.
-        last_label, same = None, 0
+        total = 0
         while True:
-            ph.scroll_to(ph.top() + 2400)
-            ts = ph.tiles()
-            k = 0
-            while not ts and k < 10:
-                ph.scroll_to(max(0, ph.top() - 300)); ts = ph.tiles(); k += 1
-            if not ts:
-                break
-            ts = sorted(ts, key=lambda t: (t["top"], t["left"]))
-            if start is not None:
-                ts = [t for t in ts if t["date"] >= start]
+            # 1) anchor = the newest item older than the cutoff.
+            # Scroll down from the very top in small steps, like a person would. Jumping straight to a far scroll
+            # position is unreliable: Google Photos lazy-loads the timeline and the position -> date mapping
+            # shifts while content loads.
+            # A single stray item (e.g. a video whose date is 2024 but which sits among 2026 items) must not be taken
+            # for the boundary: we require a run of RUN consecutive tiles older than the cutoff.
+            RUN = 60
+            ph.scroll_to(0)
+            seq, seen = [], set()
+            run_start = None
+            for _ in range(4000):
+                for t in sorted(ph.tiles(), key=lambda t: (t["top"], t["left"])):
+                    if t["label"] in seen:
+                        continue
+                    seen.add(t["label"])
+                    seq.append(t)
+                # earliest index where RUN consecutive items are all older than the cutoff
+                cnt = 0
+                for i in range(len(seq) - 1, -1, -1):
+                    if seq[i]["date"] < cutoff:
+                        cnt += 1
+                    else:
+                        break
+                if cnt >= RUN:
+                    run_start = len(seq) - cnt
+                    break
+                ph.scroll_to(ph.top() + STEP)
+            if run_start is None:
+                sys.exit("Could not locate the cutoff in the timeline; nothing selected.")
+            target_label = seq[run_start]["label"]
+            # scroll back up until that tile is on screen, then use it as the anchor
+            anchor = None
+            for _ in range(200):
+                m = [t for t in ph.tiles() if t["label"] == target_label]
+                if m:
+                    anchor = m[0]
+                    break
+                ph.scroll_to(max(0, ph.top() - STEP))
+            print(f"First item to delete: {anchor['label']}")
+            real_click(page, anchor)
+            n_prev = selected_count(page)
+
+            # 2) extend the selection downward (to older items) with real Shift+clicks, one screen-chunk at a time,
+            #    so the anchor is never lost on a huge scroll.
+            last_label, same = None, 0
+            while True:
+                ph.scroll_to(ph.top() + STEP)
+                ts = ph.tiles()
+                k = 0
+                while not ts and k < 10:
+                    ph.scroll_to(max(0, ph.top() - 300)); ts = ph.tiles(); k += 1
                 if not ts:
                     break
-            tgt = ts[-1]
-            if tgt["label"] == last_label:
-                same += 1
-                if same >= 3:
-                    break  # reached the end of the library
-            else:
-                same = 0
-            last_label = tgt["label"]
-            real_click(page, tgt, shift=True)
-            if start is not None and tgt["date"] <= start:
-                break
-        last = tgt
-        print(f"Range end: {last['label']}")
-        page.wait_for_timeout(1500)
-        n = selected_count(page)
-        print(f"\nSelected: {n} items (from {last['label']}  to  {anchor['label']})")
-        if n <= 1:
-            sys.exit("Range selection did not work (selected <=1). Nothing deleted.")
-        if not a.yes:
-            print("Dry run: nothing deleted. Re-run with --yes to move them to the trash.")
-            page.keyboard.press("Escape")
-            ctx.close()
-            return
-        if input(f"Type DELETE to move {n} items to the trash: ").strip() != "DELETE":
-            print("Cancelled.")
-            ctx.close()
-            return
-        page.locator('button[aria-label="В корзину"], button[aria-label="Move to trash"], button[aria-label="Delete"]').first.click()
-        for _ in range(2):  # Google shows one or two confirmation dialogs
+                ts = sorted(ts, key=lambda t: (t["top"], t["left"]))
+                if start is not None:
+                    ts = [t for t in ts if t["date"] >= start]
+                    if not ts:
+                        break
+                for t in ts:  # un-select any item that is NOT older than the cutoff (strays inside the range)
+                    if t["date"] >= cutoff and t["checked"] == "true":
+                        real_click(page, t)
+                        print(f"Un-selected out-of-order item: {t['label']}")
+                tgt = ts[-1]
+                if tgt["label"] == last_label:
+                    same += 1
+                    if same >= 3:
+                        break  # reached the end of the library
+                else:
+                    same = 0
+                last_label = tgt["label"]
+                real_click(page, tgt, shift=True)
+                if a.batch and selected_count(page) >= a.batch:
+                    break
+                if start is not None and tgt["date"] <= start:
+                    break
+            last = tgt
+            print(f"Range end: {last['label']}")
             page.wait_for_timeout(1500)
-            btns = page.locator('[role=dialog] button, [role=alertdialog] button')
-            if btns.count():
-                btns.last.click()
-        page.wait_for_timeout(5000)
-        print("Done. Items are in Google's trash (restorable from the trash for up to 60 days).")
+            n = selected_count(page)
+            print(f"\nSelected: {n} items (from {last['label']}  to  {anchor['label']})")
+            if n <= 1:
+                sys.exit("Range selection did not work (selected <=1). Nothing deleted.")
+            if not a.yes:
+                print("Dry run: nothing deleted. Re-run with --yes to move them to the trash.")
+                page.keyboard.press("Escape")
+                ctx.close()
+                return
+            if a.expect is not None:
+                if a.expect == -1:
+                    if n < 50:
+                        print(f'Selected only {n}: finished (nothing left to delete).')
+                        ctx.close(); return
+                elif abs(n - a.expect) > max(5, a.expect // 200):
+                    print(f"Selected {n} but --expect {a.expect}: counts differ, nothing deleted.")
+                    ctx.close()
+                    return
+            elif input(f"Type DELETE to move {n} items to the trash: ").strip() != "DELETE":
+                print("Cancelled.")
+                ctx.close()
+                return
+            page.locator('button[aria-label="В корзину"], button[aria-label="Move to trash"], button[aria-label="Delete"]').first.click()
+            # Google shows one or two confirmation dialogs/popovers; click them by their button text.
+            CONFIRM = re.compile(r"^(ОК, продолжить|Удалить|Переместить в корзину|OK|Continue|Delete|Move to trash)$", re.I)
+            for _ in range(4):
+                page.wait_for_timeout(1500)
+                btn = page.get_by_role("button", name=CONFIRM)
+                if btn.count():
+                    btn.last.click()
+            # verify that the deletion really happened: the selection bar must disappear
+            for _ in range(60):
+                if selected_count(page) == 0:
+                    break
+                page.wait_for_timeout(1000)
+            else:
+                print("Delete was NOT confirmed (selection still active). Stopping.")
+                ctx.close()
+                return
+            page.wait_for_timeout(3000)
+            total += n
+            print(f"Deleted batch of {n}; total so far {total}. Items are in Google's trash (restorable from the trash for up to 60 days).", flush=True)
+            if not a.batch:
+                break
+        print(f"Finished. Total moved to trash: {total}")
         ctx.close()
 
 
