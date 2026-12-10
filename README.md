@@ -9,7 +9,7 @@ You work with Claude across several projects, dozens of chats and a few schedule
 | [project-hub](./project-hub/SKILL.md) | One hub for all your projects, chats and scheduled tasks: a living dashboard, a short log per project, a daily collector that gathers everything into the hub, and a "check before you say no" habit. |
 | [supervisor](./supervisor/SKILL.md) | A short "what we didn't ask" block at the end of big steps and before risky changes: rollback, security, money, side effects. Three points at most, plus the question to ask yourself next time. |
 | [idea-analyst](./idea-analyst/SKILL.md) | An honest filter for new ideas: park it for a week, then an 8-point review with a 1–3 year forecast and one of four verdicts, including "return later" with a clear signal. |
-| [free-google-photos](./free-google-photos/SKILL.md) | Free up Google storage from photos and videos: export with Takeout, download, sort by year, verify, then bulk-delete from Google Photos by date with a safe browser script (dry run by default). |
+| [free-google-photos](./free-google-photos/SKILL.md) | Free up Google storage from photos and videos: export with Takeout, download, sort by year, verify, then bulk-delete from Google Photos by date with a safe browser script (dry run by default). |
 
 ## Before and after
 
