@@ -15,7 +15,7 @@ Principles:
 ## Step 0. Gather before you start (look things up yourself first)
 - The site address.
 - Privacy policy and terms pages that actually open (check them). Google won't let you publish without them.
-- The two redirect URIs. The site's code defines them: ask the developer chat or read the code. Usually one path ending in oauth/google/callback and one ending in oauth/yandex/callback on the site.
+- The two redirect URIs. The site's code defines them: ask the developer chat or read the code. Usually one is the Google callback path and one is the Yandex callback path on the site.
 - Which Google account and which Yandex account will own the clients.
 - A square logo under 1 MB (Yandex only). The site's `/logo.png` or `apple-touch-icon` works.
 - If the Google account already has other Cloud projects (ads, analytics), **don't touch them**: sign-in gets its own project.
@@ -24,9 +24,9 @@ Principles:
 1. New project → "SITENAME Login". Note the project ID.
 2. Google Auth Platform → **Get started**: App name, User support email → Audience **External** → contact email.
 3. ✋ The "I agree to the Google API Services: User Data Policy" checkbox → Continue → Create is **the user's click**: you don't accept terms on their behalf. Tell them in one line where to click and wait.
-4. **Branding**: Application home page, Privacy policy link, Terms of service link, Add domain → bare domain without the scheme → Save.
+4. **Branding**: the home page, privacy policy and terms of service fields, then Add domain → bare domain without the scheme → Save.
    ⚠️ **Don't upload a logo.** A logo sends the app into Google's verification review, which takes weeks.
-5. **Data Access** → Add or remove scopes → only `openid`, `.../auth/userinfo.email`, `.../auth/userinfo.profile` → Update → **Save**. Extra scopes also trigger review.
+5. **Data Access** → Add or remove scopes → only openid, the email scope and the profile scope → Update → **Save**. Extra scopes also trigger review.
 6. **Audience** → **Publish app** → Confirm → status **In production**. In Testing, only listed test users can sign in.
 7. **Clients** → Create client → **Web application**, name "SITENAME login" → Authorized redirect URIs → Add URI → the Google redirect URI → Create.
 8. ⚠️ The secret is shown **once**. Keep the dialog open. The copy button, when clicked by a browser agent, often **doesn't reach** the system clipboard, so ask the user to click the button that saves the client as a **JSON file**. Then see Step 3.
@@ -39,7 +39,7 @@ Principles:
 5. Step 2: **Web services** → Redirect URI; Suggest Hostname **with the https scheme in front** (without the scheme you get "Invalid value").
 6. Step 3: only **"Access to email address"** (`login:email`).
 7. Step 4: "Everything is correct, create app". Close the verification popup again if it appears.
-8. The ClientID is in the app page URL (`/client/<ID>`); it isn't secret. For the **Client secret**, ask the user to click the "Copy" icon next to it: a real user click does reach the system clipboard.
+8. The ClientID is shown in the app page address; it isn't secret. For the **Client secret**, ask the user to click the "Copy" icon next to it: a real user click does reach the system clipboard.
 9. Take no screenshots of this page.
 
 ## Step 3. Keys into a file without showing them
@@ -73,7 +73,7 @@ How to assemble it (a shell script that prints nothing secret):
 | Screenshots of Google Cloud time out | Read the page's text and find elements by text instead, and take screenshots only of screens with no secrets |
 | Yandex: "Required field" on the icon | Upload the site's logo |
 | Yandex: "Invalid value" on Hostname | Put the https scheme in front |
-| `redirect_uri_mismatch` on the site | The URI in the console must match the code exactly (slash, http/https, path) |
+| `redirect_uri_mismatch` on the site | The URI in the console must match the code exactly (trailing slash, scheme, path) |
 | Only the owner can sign in | Google is still in Testing: Audience → Publish app |
 
 ## Don't touch
