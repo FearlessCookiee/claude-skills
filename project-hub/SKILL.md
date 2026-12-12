@@ -86,4 +86,4 @@ Check every time: rollback (how to undo), security (passwords, access, user data
 
 ## Credits
 
-The "ask one question at a time with a recommended answer" habit pairs well with Matt Pocock's `grill-me` skill (github.com/mattpocock/skills).
+The "ask one question at a time with a recommended answer" habit pairs well with Matt Pocock's `grill-me` skill.

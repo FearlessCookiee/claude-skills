@@ -6,15 +6,9 @@ Founders get many ideas, and scattering eats their time. This skill is a filter,
 
 It is instructions only. It runs no scripts and sends nothing anywhere.
 
-## Install
+## How to get it
 
-Claude Code:
-```
-/plugin marketplace add FearlessCookiee/claude-skills
-/plugin install idea-analyst@fearlesscookiee-skills
-```
-
-Or copy this folder into `~/.claude/skills/`. The instructions are in [SKILL.md](./SKILL.md).
+Find it in the Claude plugin directory, or see the main README of this repository. The full instructions for Claude are in the SKILL.md file in this folder.
 
 ## License
 
