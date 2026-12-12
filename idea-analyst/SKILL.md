@@ -1,6 +1,6 @@
 ---
 name: idea-analyst
-description: An honest filter for new ideas. Use when the user brings a new product, feature or project idea, says "I have an idea", "what do you think of this idea", or keeps starting new things before finishing old ones. Parks the idea, then reviews it on 8 points with a forecast and one of four verdicts.
+description: "An honest filter for new ideas. Use when the user brings a new product, feature or project idea, says \"I have an idea\", \"what do you think of this idea\", or keeps starting new things before finishing old ones. Parks the idea, then reviews it on 8 points with a forecast and one of four verdicts."
 ---
 
 # Idea analyst

@@ -15,5 +15,6 @@
     "yandex",
     "login",
     "website"
-  ]
+  ],
+  "icon": "./.claude-plugin/icon.png"
 }

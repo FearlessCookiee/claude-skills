@@ -1,6 +1,6 @@
 ---
 name: free-google-photos
-description: Free up Google storage (the shared 15 GB for Drive, Gmail and Photos) by moving photos and videos out of Google Photos: export everything with Google Takeout, download it to your own disk, sort it by year, verify nothing is missing, and only then delete from Google Photos with a browser script for the years or dates you choose. Use when someone says "Google storage is full", "move my Google Photos to my computer", "download all my Google Photos", "delete old photos from Google Photos" or mentions Takeout.
+description: "Free up Google storage (the shared 15 GB for Drive, Gmail and Photos) by moving photos and videos out of Google Photos: export everything with Google Takeout, download it to your own disk, sort it by year, verify nothing is missing, and only then delete from Google Photos with a browser script for the years or dates you choose. Use when someone says \"Google storage is full\", \"move my Google Photos to my computer\", \"download all my Google Photos\", \"delete old photos from Google Photos\" or mentions Takeout."
 ---
 
 # Free Google storage from photos and videos

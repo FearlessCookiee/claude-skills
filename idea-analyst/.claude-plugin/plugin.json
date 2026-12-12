@@ -14,5 +14,6 @@
     "strategy",
     "founder",
     "focus"
-  ]
+  ],
+  "icon": "./.claude-plugin/icon.png"
 }

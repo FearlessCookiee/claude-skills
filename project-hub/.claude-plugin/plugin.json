@@ -14,5 +14,6 @@
     "dashboard",
     "productivity",
     "founder"
-  ]
+  ],
+  "icon": "./.claude-plugin/icon.png"
 }

@@ -14,5 +14,6 @@
     "risk",
     "safety",
     "non-technical"
-  ]
+  ],
+  "icon": "./.claude-plugin/icon.png"
 }

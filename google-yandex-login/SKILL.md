@@ -1,6 +1,6 @@
 ---
 name: google-yandex-login
-description: Add "Continue with Google" and "Continue with Yandex ID" sign-in to a website. Creates the OAuth client in Google Cloud (Google Auth Platform) and the app on oauth.yandex.ru, saves the 4 keys into a .env file without ever showing them in chat or screenshots, and hands the site's developer chat a ready prompt to wire it up. Use when the user says "sign in with Google", "login with Yandex", "Google OAuth for my site", "one-click sign-up", "add Google and Yandex buttons".
+description: "Add \"Continue with Google\" and \"Continue with Yandex ID\" sign-in to a website. Creates the OAuth client in Google Cloud (Google Auth Platform) and the app on oauth.yandex.ru, saves the 4 keys into a .env file without ever showing them in chat or screenshots, and hands the site's developer chat a ready prompt to wire it up. Use when the user says \"sign in with Google\", \"login with Yandex\", \"Google OAuth for my site\", \"one-click sign-up\", \"add Google and Yandex buttons\"."
 ---
 
 # Sign in with Google and Yandex ID

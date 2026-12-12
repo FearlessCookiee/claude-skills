@@ -1,6 +1,6 @@
 ---
 name: project-hub
-description: One hub for everything a solo founder runs with Claude across many projects, chats and scheduled tasks. Use when the user says their work is scattered, loses track of what was done in other chats, asks "what's going on across my projects", wants a single dashboard, or when you are about to say "this doesn't exist / wasn't done" about another project.
+description: "One hub for everything a solo founder runs with Claude across many projects, chats and scheduled tasks. Use when the user says their work is scattered, loses track of what was done in other chats, asks \"what's going on across my projects\", wants a single dashboard, or when you are about to say \"this doesn't exist / wasn't done\" about another project."
 ---
 
 # Project Hub

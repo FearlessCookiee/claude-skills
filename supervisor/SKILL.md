@@ -1,6 +1,6 @@
 ---
 name: supervisor
-description: A short "what we didn't ask" block at the end of significant steps and before any risky change (website, ads, server, money, access, deleting, sending, publishing). Use for users who are not specialists in tech, security or marketing and often don't know which question to ask, or when the user says "tell me what I'm missing" or "what should I have asked".
+description: "A short \"what we didn't ask\" block at the end of significant steps and before any risky change (website, ads, server, money, access, deleting, sending, publishing). Use for users who are not specialists in tech, security or marketing and often don't know which question to ask, or when the user says \"tell me what I'm missing\" or \"what should I have asked\"."
 ---
 
 # Supervisor: "what we didn't ask"
