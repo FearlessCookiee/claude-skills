@@ -1,0 +1,19 @@
+{
+  "name": "google-yandex-login",
+  "description": "Add Continue with Google and Continue with Yandex ID sign-in to a website without leaking keys.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Yuliya Orlyanska",
+    "url": "https://github.com/FearlessCookiee"
+  },
+  "homepage": "https://github.com/FearlessCookiee/claude-skills/tree/main/google-yandex-login",
+  "repository": "https://github.com/FearlessCookiee/claude-skills",
+  "license": "MIT",
+  "keywords": [
+    "oauth",
+    "google",
+    "yandex",
+    "login",
+    "website"
+  ]
+}
