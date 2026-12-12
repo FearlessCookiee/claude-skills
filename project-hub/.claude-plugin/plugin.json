@@ -15,5 +15,7 @@
     "productivity",
     "founder"
   ],
-  "icon": "./.claude-plugin/icon.png"
+  "icon": "./.claude-plugin/icon.png",
+  "supportUrl": "https://github.com/FearlessCookiee/claude-skills/issues",
+  "documentationUrl": "https://github.com/FearlessCookiee/claude-skills/blob/main/project-hub/README.md"
 }
