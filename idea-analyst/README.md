@@ -6,10 +6,6 @@ Founders get many ideas, and scattering eats their time. This skill is a filter,
 
 It is instructions only. It runs no scripts and sends nothing anywhere.
 
-## How to get it
-
-Find it in the Claude plugin directory, or see the main README of this repository. The full instructions for Claude are in the SKILL.md file in this folder.
-
 ## License
 
 MIT. Author: Yuliya Orlyanska.

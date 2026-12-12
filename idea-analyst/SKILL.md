@@ -30,4 +30,4 @@ Founders get a lot of ideas, and scattering eats their time. This skill is a **f
 - Write the status and the signal into the parking lot.
 - After the user says yes, move the idea into the right project: one line in that project's log and its hub tab. If it needs a new chat, give a short hand-off text.
 - Once a month, go through the "return later" ideas and check whether their signal has appeared. If it has, raise it as one line in the hub's Feed.
-- End the review with a `supervisor` block if that skill is installed.
+- End the review with a `supervisor` block if that skill is available.

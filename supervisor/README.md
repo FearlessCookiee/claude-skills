@@ -6,10 +6,6 @@ Many people working with Claude are not specialists in tech, security or marketi
 
 It is instructions only. It runs no scripts and sends nothing anywhere.
 
-## How to get it
-
-Find it in the Claude plugin directory, or see the main README of this repository. The full instructions for Claude are in the SKILL.md file in this folder.
-
 ## License
 
 MIT. Author: Yuliya Orlyanska.
