@@ -1,7 +1,7 @@
 {
   "name": "supervisor",
   "description": "A short \"what we didn't ask\" block at the end of big steps and before risky changes: rollback, security, money, side effects.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Yuliya Orlyanska",
     "url": "https://github.com/FearlessCookiee"

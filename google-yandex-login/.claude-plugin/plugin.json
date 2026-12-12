@@ -1,7 +1,7 @@
 {
   "name": "google-yandex-login",
   "description": "Unofficial guide by FearlessCookiee: add Continue with Google and Continue with Yandex ID sign-in to your website without leaking keys.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Yuliya Orlyanska",
     "url": "https://github.com/FearlessCookiee"

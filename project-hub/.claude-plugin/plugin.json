@@ -1,7 +1,7 @@
 {
   "name": "project-hub",
   "description": "One hub for all your projects, chats and scheduled tasks: a living dashboard, a log per project, a daily collector and a check-before-you-say-no habit.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Yuliya Orlyanska",
     "url": "https://github.com/FearlessCookiee"

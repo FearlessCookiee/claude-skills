@@ -1,7 +1,7 @@
 {
   "name": "free-google-photos",
   "description": "Free up Google storage: Takeout export, sort by year, verify, then bulk-delete from Google Photos by date.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Yuliya Orlyanska",
     "url": "https://github.com/FearlessCookiee"
