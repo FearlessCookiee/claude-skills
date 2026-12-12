@@ -1,7 +1,7 @@
 {
   "name": "google-yandex-login",
   "description": "Unofficial guide by FearlessCookiee: add Continue with Google and Continue with Yandex ID sign-in to your website without leaking keys.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "author": {
     "name": "Yuliya Orlyanska",
     "url": "https://github.com/FearlessCookiee"
@@ -16,7 +16,6 @@
     "login",
     "website"
   ],
-  "icon": "./.claude-plugin/icon.png",
   "supportUrl": "https://github.com/FearlessCookiee/claude-skills/issues",
   "documentationUrl": "https://github.com/FearlessCookiee/claude-skills/blob/main/google-yandex-login/README.md",
   "displayName": "Website Sign-in with Google and Yandex, by FearlessCookiee"
