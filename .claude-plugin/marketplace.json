@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Claude skills for solo founders running many projects at once.",
-    "version": "1.5.0"
+    "version": "1.6.0"
   },
   "plugins": [
     {
@@ -37,6 +37,11 @@
       "name": "beautiful-website",
       "description": "A beautiful, alive website for non-designers on the first try: references first, three directions in the chat, artistic background with real text on top.",
       "source": "./beautiful-website"
+    },
+    {
+      "name": "all-products-everywhere",
+      "description": "Every product you built, in every profile, portfolio, site and application, with every free field filled.",
+      "source": "./all-products-everywhere"
     }
   ]
 }

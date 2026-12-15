@@ -1,0 +1,23 @@
+{
+  "name": "all-products-everywhere",
+  "description": "Unofficial guide by FearlessCookiee: every product you built, in every profile, portfolio, site and application, with every free field filled, so you never remind Claude twice.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Yuliya Orlyanska",
+    "url": "https://github.com/FearlessCookiee"
+  },
+  "homepage": "https://github.com/FearlessCookiee/claude-skills/tree/main/all-products-everywhere",
+  "repository": "https://github.com/FearlessCookiee/claude-skills",
+  "license": "MIT",
+  "keywords": [
+    "freelance",
+    "portfolio",
+    "linkedin",
+    "upwork",
+    "fiverr",
+    "solo founder"
+  ],
+  "supportUrl": "https://github.com/FearlessCookiee/claude-skills/issues",
+  "documentationUrl": "https://github.com/FearlessCookiee/claude-skills/blob/main/all-products-everywhere/README.md",
+  "displayName": "All Products Everywhere, by FearlessCookiee"
+}
