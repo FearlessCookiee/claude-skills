@@ -11,6 +11,7 @@ You work with Claude across several projects, dozens of chats and a few schedule
 | [idea-analyst](./idea-analyst/SKILL.md) | An honest filter for new ideas: park it for a week, then an 8-point review with a 1–3 year forecast and one of four verdicts, including "return later" with a clear signal. |
 | [free-google-photos](./free-google-photos/SKILL.md) | Free up Google storage from photos and videos: export with Takeout, download, sort by year, verify, then bulk-delete from Google Photos by date with a safe browser script (dry run by default). |
 | [google-yandex-login](./google-yandex-login/SKILL.md) | Add "Continue with Google" and "Continue with Yandex ID" sign-in to a website: create both OAuth clients, save the 4 keys to a .env file without ever showing them, and hand the developer chat a ready prompt. Includes the gotchas that cost hours. |
+| [beautiful-website](./beautiful-website/SKILL.md) | A beautiful, alive website for non-designers on the first try: collect reference images and mood first, show 3 truly different directions in the chat, artistic generated background with real HTML text on top. Lists the mistakes that cost hours and checks readability, phone and right-to-left. |
 
 ## Before and after
 
@@ -41,12 +42,13 @@ npx skills add FearlessCookiee/claude-skills
 /plugin install idea-analyst@fearlesscookiee-skills
 /plugin install free-google-photos@fearlesscookiee-skills
 /plugin install google-yandex-login@fearlesscookiee-skills
+/plugin install beautiful-website@fearlesscookiee-skills
 ```
 
 **By hand:** copy the skill folder into `~/.claude/skills/`
 ```
 git clone https://github.com/FearlessCookiee/claude-skills.git
-cp -r claude-skills/project-hub claude-skills/supervisor claude-skills/idea-analyst claude-skills/free-google-photos claude-skills/google-yandex-login ~/.claude/skills/
+cp -r claude-skills/project-hub claude-skills/supervisor claude-skills/idea-analyst claude-skills/free-google-photos claude-skills/google-yandex-login claude-skills/beautiful-website ~/.claude/skills/
 ```
 
 **Claude.ai / Claude app:** zip a skill folder (for example `project-hub`) and upload it in Settings → Capabilities → Skills.

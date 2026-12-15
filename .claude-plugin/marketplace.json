@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Claude skills for solo founders running many projects at once.",
-    "version": "1.4.0"
+    "version": "1.5.0"
   },
   "plugins": [
     {
@@ -32,6 +32,11 @@
       "name": "google-yandex-login",
       "description": "Add Continue with Google and Continue with Yandex ID sign-in to a website without leaking keys.",
       "source": "./google-yandex-login"
+    },
+    {
+      "name": "beautiful-website",
+      "description": "A beautiful, alive website for non-designers on the first try: references first, three directions in the chat, artistic background with real text on top.",
+      "source": "./beautiful-website"
     }
   ]
 }
