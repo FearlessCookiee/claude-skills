@@ -10,4 +10,4 @@ It is instructions only. It runs no scripts of its own and sends nothing anywher
 
 ## License
 
-MIT. Author: Yuliya Orlyanska.
+MIT. Author: FearlessCookiee.
