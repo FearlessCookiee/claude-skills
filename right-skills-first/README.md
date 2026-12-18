@@ -6,7 +6,7 @@ Pairs well with [project-hub](../project-hub) and [supervisor](../supervisor).
 
 ## What it runs and sends
 
-It is instructions only. It runs no scripts of its own and sends nothing anywhere. When it searches for skills it may run `npx skills find` or a GitHub search, and it never installs anything without your explicit yes.
+It is instructions only. It runs no scripts of its own and sends nothing anywhere. When it searches for skills it reads catalog websites and GitHub search results, and it never installs anything without your explicit yes.
 
 ## License
 
