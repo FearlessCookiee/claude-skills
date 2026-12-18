@@ -1,0 +1,21 @@
+{
+  "name": "skill-scout",
+  "description": "Before any task: work out which knowledge, data, access and skills it needs, say what is missing, find good skills in catalogs, vet them for safety and install only with your yes.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Yuliya Orlyanska",
+    "url": "https://github.com/FearlessCookiee"
+  },
+  "homepage": "https://github.com/FearlessCookiee/claude-skills/tree/main/skill-scout",
+  "repository": "https://github.com/FearlessCookiee/claude-skills",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "dispatcher",
+    "skill discovery",
+    "safety",
+    "non-technical"
+  ],
+  "supportUrl": "https://github.com/FearlessCookiee/claude-skills/issues",
+  "documentationUrl": "https://github.com/FearlessCookiee/claude-skills/blob/main/skill-scout/README.md"
+}
