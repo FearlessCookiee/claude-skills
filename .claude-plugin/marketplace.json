@@ -44,9 +44,9 @@
       "source": "./all-products-everywhere"
     },
     {
-      "name": "skill-scout",
+      "name": "right-skills-first",
       "description": "Before any task: what it needs, what is missing, find and vet good skills, install only with your yes.",
-      "source": "./skill-scout"
+      "source": "./right-skills-first"
     }
   ]
 }
