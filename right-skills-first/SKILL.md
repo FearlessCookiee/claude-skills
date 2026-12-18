@@ -47,7 +47,7 @@ Only what would make the result noticeably worse without it. 3–4 lines at most
 Search by the task, not by a trendy name. Where, in order:
 1. The skills map and the skills already installed (the skill list at the start of the session).
 2. The Claude skills directory (claude.ai settings → skills; in a session, a skill or plugin search tool if there is one).
-3. **skills.sh** — the open skills catalog: `npx skills find <task words>`.
+3. **skills.sh** — the open skills catalog, searched on its website (read the listing; nothing is run).
 4. GitHub: search for `SKILL.md` plus the task words; well-known packs: anthropics/skills, addyosmani/agent-skills, obra/superpowers, mattpocock/skills, coreyhaines31/marketingskills.
 5. Other skill catalogs and marketplaces.
 
