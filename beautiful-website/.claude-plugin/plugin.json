@@ -1,7 +1,7 @@
 {
   "name": "beautiful-website",
   "description": "Unofficial guide by FearlessCookiee: a beautiful, alive website for non-designers on the first try. References first, three directions in the chat, artistic background with real text on top, and the mistakes that cost hours.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Yuliya Orlyanska",
     "url": "https://github.com/FearlessCookiee"
@@ -16,6 +16,7 @@
     "redesign",
     "non-designers"
   ],
+  "icon": "./.claude-plugin/icon.png",
   "supportUrl": "https://github.com/FearlessCookiee/claude-skills/issues",
   "documentationUrl": "https://github.com/FearlessCookiee/claude-skills/blob/main/beautiful-website/README.md",
   "displayName": "Beautiful Website for Non-Designers, by FearlessCookiee"
