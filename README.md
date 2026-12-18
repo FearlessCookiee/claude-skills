@@ -13,7 +13,7 @@ You work with Claude across several projects, dozens of chats and a few schedule
 | [google-yandex-login](./google-yandex-login/SKILL.md) | Add "Continue with Google" and "Continue with Yandex ID" sign-in to a website: create both OAuth clients, save the 4 keys to a .env file without ever showing them, and hand the developer chat a ready prompt. Includes the gotchas that cost hours. |
 | [beautiful-website](./beautiful-website/SKILL.md) | A beautiful, alive website for non-designers on the first try: collect reference images and mood first, show 3 truly different directions in the chat, artistic generated background with real HTML text on top. Lists the mistakes that cost hours and checks readability, phone and right-to-left. |
 | [all-products-everywhere](./all-products-everywhere/SKILL.md) | Every product you built, in every profile, portfolio, site page and application: a checklist Claude walks through before saying "done", fills every free field and leaves you only what needs your face, password, key or money. |
-| [skill-scout](./skill-scout/SKILL.md) | A dispatcher before any task, not only code: what knowledge, data, access and skills the task needs, "to do this properly I need…", a search of skill catalogs, a full safety read of every candidate (source, license, every file), and install only after your yes. |
+| [right-skills-first](./right-skills-first/SKILL.md) | A dispatcher before any task, not only code: what knowledge, data, access and skills the task needs, "to do this properly I need…", a search of skill catalogs, a full safety read of every candidate (source, license, every file), and install only after your yes. |
 
 ## Before and after
 
@@ -46,13 +46,13 @@ npx skills add FearlessCookiee/claude-skills
 /plugin install google-yandex-login@fearlesscookiee-skills
 /plugin install beautiful-website@fearlesscookiee-skills
 /plugin install all-products-everywhere@fearlesscookiee-skills
-/plugin install skill-scout@fearlesscookiee-skills
+/plugin install right-skills-first@fearlesscookiee-skills
 ```
 
 **By hand:** copy the skill folder into `~/.claude/skills/`
 ```
 git clone https://github.com/FearlessCookiee/claude-skills.git
-cp -r claude-skills/project-hub claude-skills/supervisor claude-skills/idea-analyst claude-skills/free-google-photos claude-skills/google-yandex-login claude-skills/beautiful-website claude-skills/all-products-everywhere claude-skills/skill-scout ~/.claude/skills/
+cp -r claude-skills/project-hub claude-skills/supervisor claude-skills/idea-analyst claude-skills/free-google-photos claude-skills/google-yandex-login claude-skills/beautiful-website claude-skills/all-products-everywhere claude-skills/right-skills-first ~/.claude/skills/
 ```
 
 **Claude.ai / Claude app:** zip a skill folder (for example `project-hub`) and upload it in Settings → Capabilities → Skills.
