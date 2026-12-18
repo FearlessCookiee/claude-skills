@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Claude skills for solo founders running many projects at once.",
-    "version": "1.6.0"
+    "version": "1.7.0"
   },
   "plugins": [
     {
@@ -42,6 +42,11 @@
       "name": "all-products-everywhere",
       "description": "Every product you built, in every profile, portfolio, site and application, with every free field filled.",
       "source": "./all-products-everywhere"
+    },
+    {
+      "name": "skill-scout",
+      "description": "Before any task: what it needs, what is missing, find and vet good skills, install only with your yes.",
+      "source": "./skill-scout"
     }
   ]
 }
