@@ -1,0 +1,22 @@
+# Graphify: what not to read (saves limits)
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.svg
+*.mp4
+*.mov
+*.mp3
+*.wav
+*.zip
+*.pptx
+*.key
+*.psd
+*.fig
+.env
+*.env
+*secret*
+*password*
+*token*
+graphify-out/

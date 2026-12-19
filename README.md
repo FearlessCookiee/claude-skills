@@ -14,6 +14,7 @@ You work with Claude across several projects, dozens of chats and a few schedule
 | [beautiful-website](./beautiful-website/SKILL.md) | A beautiful, alive website for non-designers on the first try: collect reference images and mood first, show 3 truly different directions in the chat, artistic generated background with real HTML text on top. Lists the mistakes that cost hours and checks readability, phone and right-to-left. |
 | [all-products-everywhere](./all-products-everywhere/SKILL.md) | Every product you built, in every profile, portfolio, site page and application: a checklist Claude walks through before saying "done", fills every free field and leaves you only what needs your face, password, key or money. |
 | [right-skills-first](./right-skills-first/SKILL.md) | A dispatcher before any task, not only code: what knowledge, data, access and skills the task needs, "to do this properly I need…", a search of skill catalogs, a full safety read of every candidate (source, license, every file), and install only after your yes. |
+| [start-here](./start-here/SKILL.md) | First-day setup for a new user who is not a programmer: Claude interviews you one question at a time (plan, projects, first money goal, languages, what annoys you), then builds a base folder, project instructions with your own stop-list, a dashboard, memory, emergency cards, a Graphify map that saves limits, and seven starter skills. Light mode on the $20 plan. Nothing is installed or opened without your yes. |
 
 ## Before and after
 
@@ -47,17 +48,18 @@ npx skills add FearlessCookiee/claude-skills
 /plugin install beautiful-website@fearlesscookiee-skills
 /plugin install all-products-everywhere@fearlesscookiee-skills
 /plugin install right-skills-first@fearlesscookiee-skills
+/plugin install start-here@fearlesscookiee-skills
 ```
 
 **By hand:** copy the skill folder into `~/.claude/skills/`
 ```
 git clone https://github.com/FearlessCookiee/claude-skills.git
-cp -r claude-skills/project-hub claude-skills/supervisor claude-skills/idea-analyst claude-skills/free-google-photos claude-skills/google-yandex-login claude-skills/beautiful-website claude-skills/all-products-everywhere claude-skills/right-skills-first ~/.claude/skills/
+cp -r claude-skills/project-hub claude-skills/supervisor claude-skills/idea-analyst claude-skills/free-google-photos claude-skills/google-yandex-login claude-skills/beautiful-website claude-skills/all-products-everywhere claude-skills/right-skills-first claude-skills/start-here ~/.claude/skills/
 ```
 
 **Claude.ai / Claude app:** zip a skill folder (for example `project-hub`) and upload it in Settings → Capabilities → Skills.
 
-Then just tell Claude: *"My work is scattered across projects — set up a project hub."*
+Then just tell Claude: *"My work is scattered across projects — set up a project hub."* New to Claude? Install start-here and say *"Start here."*
 
 ## License
 

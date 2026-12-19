@@ -1,0 +1,101 @@
+---
+name: start-here
+description: "First-day setup for a new Claude user who is not a programmer but wants to understand AI, build their own things and earn from them. Use when the user says \"start here\", \"set me up\", \"I'm new\", \"set up my workspace\", or has many projects and no system yet. Interviews them one question at a time, then builds a base folder, a dashboard, project instructions with their own stop-list, memory, emergency cards, a Graphify map to save limits, and a starter set of skills, each step only after their yes."
+---
+
+# Start here: set up a whole working system on day one
+
+A new user gets Claude and a blank page. After a month of trial and error, people who stick with it end up with the same system: one dashboard for all projects, rules Claude reads first, a folder where everything is kept, cards for "how we set this up", a map so Claude doesn't reread everything, and a few skills that stop the usual mistakes. This skill builds that system in one sitting, from the user's own answers.
+
+**Who it is for:** a solo person, not a programmer, with one or more projects, who wants to understand AI, build their own things and earn from them. Often talks to Claude by voice from a phone.
+
+## Ground rules for this skill
+- **One question at a time**, each with your recommended answer and one sentence why: "I suggest: … because …. Yes, or otherwise?" (the bundled grill-me method).
+- **Nothing is created, installed, connected or requested without the user's yes for that step.** Show what you are about to do in one or two lines, then wait.
+- **Bundled skills are files in `kit/skills/`.** Don't load or follow them during setup; they only start working after the user agrees to install them in step 6.
+- **Access to one folder only** at the start: the base folder. Any other folder: ask where it is and why, look at its contents, explain, and request access only after a yes. One folder at a time.
+- Never ask for passwords, keys or codes. Never write them into any file.
+- Plain words. No jargon without a one-line explanation.
+
+## Step 1. Interview (before building anything)
+
+Ask in this order; skip a question when the answer is already obvious from what the user said. Write each answer down in a short draft as you go.
+
+1. **Plan.** "Which Claude plan are you on: Pro ($20), Max ($100) or Max ($200)?" This sets the limit mode (see "Limit modes"). On Pro, say right away that light mode will be on and what it means in one line.
+2. **Where you work.** "Do you have the Claude desktop app on a computer, or only the browser/phone?" Recommended: desktop app + one base folder, phone for talking. Without a computer: build the dashboard and memory now; postpone the folder, cards and Graphify, and say so.
+3. **Who you are and the main goal now.** One or two lines in their words.
+4. **First money.** "What amount do you want to earn first, and by when?" (e.g. "$200 by March"). This becomes line 1 of the stop-list; every step is measured by it.
+5. **Projects.** For each project: name · what it is for · who the client is · where it lives (site, folder, repo, nothing yet).
+6. **Languages** they work in. Work in other languages will not be offered.
+7. **What annoys you in Claude's answers?** Collect their own words. Each becomes a stop-list line. Offer common ones as a recommendation: repeating ideas you said no to, paid tools before free ones, long lectures, calming phrases when you're upset, "done" without checking.
+8. **How to talk to you:** informal or formal, short or detailed, voice or text, and the name they want to call Claude.
+9. **Services already in use:** email, calendar, GitHub, website/hosting, ads, payment platforms, freelance sites. Only names, never logins.
+10. **Base folder.** "Where should the base folder be, and what to call it?" Recommended: a short name on a disk with space, e.g. `D:\BASE` or `~/BASE`. Explain: everything Claude makes is kept there, and at first Claude can see only this folder.
+
+Then show one summary on a single phone screen and ask "Build it this way?"
+
+## Step 2. Base folder (first, always)
+After the yes, ask for access to that one folder only, then create:
+```
+BASE/
+  EMERGENCY/        cards: how each thing was set up and fixed
+  SKILLS/           0_WHICH_SKILLS_WHEN.md
+  MEMORY/           only if the project has no memory tools
+  <PROJECT>/        one per project, with RESULTS.md (1–3 lines per step)
+  .graphifyignore
+```
+Fill from `kit/templates/`: `emergency/*` → `EMERGENCY/`, `skills-map.md` → `SKILLS/0_WHICH_SKILLS_WHEN.md`, `graphifyignore` → `.graphifyignore`. Replace every `{{...}}`.
+
+## Step 3. Project instructions with their stop-list
+Fill `kit/templates/project-instructions.md` from the answers. The stop-list goes first, in the user's words. Add the limit rules for their plan. Show the full text in the chat, and tell them exactly where to paste it (Claude project → Project settings → Instructions). If you can set it yourself with a tool, do so after a yes.
+
+## Step 4. Dashboard
+From `kit/templates/dashboard.md`: a Claude Doc with tabs if the Docs connector is on, otherwise `BASE/DASHBOARD.md`. Tabs: Main (goal, Alarms, projects), What already exists, one tab per project, Loose ends, Feed, Ideas, How we work. Fill what you already know from the interview.
+
+## Step 5. Memory and the waiting list
+From `kit/templates/memory.md`: an index with pointers only, and `waiting.md` ("nothing hangs": every submission or reply we wait for gets a line at once). Use the project's memory tools if there are any; otherwise `BASE/MEMORY/`.
+
+## Step 6. Starter skills (show the list, install after a yes)
+Show this list with one line each and ask which to install (recommend all seven):
+
+| Skill | What it does |
+|---|---|
+| right-skills-first | first in every chat: what the task needs, what is missing, finds skills, installs only with a yes |
+| like-a-human | plain talk, no templates or lectures, honest "I don't know" |
+| project-hub | one dashboard for all projects, never "this doesn't exist" without checking |
+| full-analysis | a full look before any new step; requirements and emails read in full |
+| supervisor | "what we didn't ask", 3 points, before risky changes |
+| idea-analyst | new ideas wait a week, then an 8-point review |
+| grill-me | one question at a time with a recommended answer |
+
+Install after the yes: Claude Code → copy each `kit/skills/<name>/` into `~/.claude/skills/`; Claude app/claude.ai → zip each folder and tell the user where to upload it (Settings → Capabilities → Skills), one at a time. Add each installed skill to `SKILLS/0_WHICH_SKILLS_WHEN.md`.
+
+## Step 7. Graphify map (required: this is what saves limits)
+Explain in two lines: Graphify builds a map of the base folder once, and every new chat reads its short report instead of all the files. Free, open source, runs locally. Then follow `kit/templates/emergency/2_GRAPHIFY.md` (now in `BASE/EMERGENCY/`) after a yes: install, first map, check. Warn before the first map how much limit it will cost (it reads the texts once). An empty new base is cheap: build the map now and refresh it weekly as files appear.
+
+## Step 8. One weekly task (optional, after a yes)
+If the desktop app has scheduled tasks: one weekly task, e.g. Monday morning: refresh the Graphify map, collect the week into the dashboard Feed, list the two oldest loose ends. On Pro, weekly only, never daily.
+
+## Step 9. Check, like a new person
+Open a fresh chat in the project and say "Good morning". It must: reread the instructions, read the Graphify report, give the morning summary (🔴 alarms · 🆕 new · ✋ waiting for you · 🕰 two oldest loose ends). Fix what didn't happen. Only then say "ready", and add the first line to the Feed: "{{date}} · system set up".
+
+## Limit modes
+Ask the plan first; set the mode in the project instructions.
+
+**Light mode (Pro, $20), on by default:**
+- One chat at a time, no parallel chats or sub-agents.
+- Read the Graphify report first; open files only when the report points to them.
+- Read the dashboard by tabs, never the whole thing every time.
+- One scheduled task, weekly, not daily.
+- Supervisor and full analysis only before important steps, not every small reply.
+- Before heavy work (a website, video, a big search, a first map) warn: "This will use a lot of limit. Go ahead?"
+- Cheapest model for bulk reading.
+
+**Normal mode (Max $100 / $200):** the same habits, softer: up to two chats at once, daily collector allowed, supervisor at the end of every significant step.
+
+## Never
+- Build before the interview summary gets a yes.
+- Ask for access to any folder other than the base folder without explaining why and getting a yes.
+- Install, load or follow a skill, connector or package without a yes.
+- Suggest paid tools before the free ways are tried.
+- Write passwords, keys or codes anywhere.

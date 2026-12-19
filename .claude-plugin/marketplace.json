@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Claude skills for solo founders running many projects at once.",
-    "version": "1.7.0"
+    "version": "1.8.0"
   },
   "plugins": [
     {
@@ -47,6 +47,11 @@
       "name": "right-skills-first",
       "description": "Before any task: what it needs, what is missing, find and vet good skills, install only with your yes.",
       "source": "./right-skills-first"
+    },
+    {
+      "name": "start-here",
+      "description": "First-day setup for non-programmers: interview one question at a time, then base folder, dashboard, stop-list, memory, emergency cards, Graphify map and starter skills, each after your yes.",
+      "source": "./start-here"
     }
   ]
 }
