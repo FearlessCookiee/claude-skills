@@ -1,11 +1,16 @@
 # claude-skills
 
-**Claude skills for solo founders running many projects at once.**
+**Claude skills for people who are not programmers but want to build their own things with AI and earn from them.**
 
-You work with Claude across several projects, dozens of chats and a few scheduled tasks. Each chat sees only itself, so work done in one chat is invisible in the next, reports land where nobody looks, and Claude sometimes says "that doesn't exist" about something you built last week. These skills fix that, and help you decide what to work on next.
+New to Claude? Install **[start-here](./start-here/SKILL.md)** and say *"Start here."* Claude asks you one question at a time, then sets up a whole working system in one sitting: a base folder, your own stop-list, a dashboard, memory, emergency cards, a map that saves your limits, and seven starter skills. Nothing is installed or opened without your yes.
+
+![Day 1 without a system and day 1 with start-here](./assets/before-after.png)
+
+Already working with Claude across several projects, dozens of chats and scheduled tasks? Each chat sees only itself, so work done in one chat is invisible in the next, and Claude sometimes says "that doesn't exist" about something you built last week. The other skills fix that, and help you decide what to work on next.
 
 | Skill | What it does |
 |---|---|
+| [start-here](./start-here/SKILL.md) | First-day setup for a new user who is not a programmer: Claude interviews you one question at a time (plan, projects, first money goal, languages, what annoys you), then builds a base folder, project instructions with your own stop-list, a dashboard, memory, emergency cards, a Graphify map that saves limits, and seven starter skills. Light mode on the $20 plan. Nothing is installed or opened without your yes. |
 | [project-hub](./project-hub/SKILL.md) | One hub for all your projects, chats and scheduled tasks: a living dashboard, a short log per project, a daily collector that gathers everything into the hub, and a "check before you say no" habit. |
 | [supervisor](./supervisor/SKILL.md) | A short "what we didn't ask" block at the end of big steps and before risky changes: rollback, security, money, side effects. Three points at most, plus the question to ask yourself next time. |
 | [idea-analyst](./idea-analyst/SKILL.md) | An honest filter for new ideas: park it for a week, then an 8-point review with a 1–3 year forecast and one of four verdicts, including "return later" with a clear signal. |
@@ -14,7 +19,6 @@ You work with Claude across several projects, dozens of chats and a few schedule
 | [beautiful-website](./beautiful-website/SKILL.md) | A beautiful, alive website for non-designers on the first try: collect reference images and mood first, show 3 truly different directions in the chat, artistic generated background with real HTML text on top. Lists the mistakes that cost hours and checks readability, phone and right-to-left. |
 | [all-products-everywhere](./all-products-everywhere/SKILL.md) | Every product you built, in every profile, portfolio, site page and application: a checklist Claude walks through before saying "done", fills every free field and leaves you only what needs your face, password, key or money. |
 | [right-skills-first](./right-skills-first/SKILL.md) | A dispatcher before any task, not only code: what knowledge, data, access and skills the task needs, "to do this properly I need…", a search of skill catalogs, a full safety read of every candidate (source, license, every file), and install only after your yes. |
-| [start-here](./start-here/SKILL.md) | First-day setup for a new user who is not a programmer: Claude interviews you one question at a time (plan, projects, first money goal, languages, what annoys you), then builds a base folder, project instructions with your own stop-list, a dashboard, memory, emergency cards, a Graphify map that saves limits, and seven starter skills. Light mode on the $20 plan. Nothing is installed or opened without your yes. |
 
 ## Before and after
 
