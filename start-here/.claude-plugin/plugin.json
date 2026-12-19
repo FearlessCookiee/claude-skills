@@ -1,7 +1,7 @@
 {
   "name": "start-here",
-  "description": "First-day setup for non-programmers: a one-question-at-a-time interview, then a base folder, dashboard, stop-list instructions, memory, emergency cards, a Graphify map to save limits and seven starter skills, each only after your yes.",
-  "version": "1.1.0",
+  "description": "First-day setup for non-programmers, two full scenarios: with Claude Code Projects (coordinator + a thread per task) or without (chat Project + pinned Coordinator chat). Both get the Pult dashboard, stop-list instructions, memory, emergency cards, a Graphify map and seven starter skills, each after your yes.",
+  "version": "1.1.1",
   "author": {
     "name": "FearlessCookiee",
     "url": "https://github.com/FearlessCookiee"
@@ -9,7 +9,14 @@
   "homepage": "https://github.com/FearlessCookiee/claude-skills/tree/main/start-here",
   "repository": "https://github.com/FearlessCookiee/claude-skills",
   "license": "MIT",
-  "keywords": ["onboarding", "setup", "dashboard", "non-technical", "limits", "graphify"],
+  "keywords": [
+    "onboarding",
+    "setup",
+    "dashboard",
+    "non-technical",
+    "limits",
+    "graphify"
+  ],
   "icon": "./.claude-plugin/icon.png",
   "displayName": "Start Here, by FearlessCookiee"
 }

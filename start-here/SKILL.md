@@ -1,6 +1,6 @@
 ---
 name: start-here
-description: "First-day setup for a new Claude user who is not a programmer but wants to understand AI, build their own things and earn from them. Use when the user says \"start here\", \"set me up\", \"I'm new\", \"set up my workspace\", or has many projects and no system yet. Interviews them one question at a time, then builds a base folder, a dashboard, project instructions with their own stop-list, memory, emergency cards, a Graphify map to save limits, and a starter set of skills, each step only after their yes."
+description: "First-day setup for a new Claude user who is not a programmer but wants to understand AI, build their own things and earn from them. Two full scenarios: (A) the account has Claude Code Projects: a project with a coordinator that starts a thread per task; (B) no Projects yet: a chat Project with a pinned Coordinator chat that hands out ready prompts, one chat per task. Both get the same Pult dashboard (Claude Doc with tabs), project instructions with the user's own stop-list, memory, a base folder, emergency cards, a Graphify map to save limits and seven starter skills, each step only after the user's yes. Use when the user says \"start here\", \"set me up\", \"I'm new\", \"set up my workspace\"."
 ---
 
 # Start here: set up a whole working system on day one

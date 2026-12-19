@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Claude skills for solo founders running many projects at once.",
-    "version": "1.8.0"
+    "version": "1.8.1"
   },
   "plugins": [
     {
@@ -50,7 +50,7 @@
     },
     {
       "name": "start-here",
-      "description": "First-day setup for non-programmers: interview one question at a time, then base folder, dashboard, stop-list, memory, emergency cards, Graphify map and starter skills, each after your yes.",
+      "description": "First-day setup for non-programmers, two full scenarios: with Claude Code Projects (coordinator + threads) or without (chat Project + Coordinator chat). Same Pult dashboard, stop-list, memory, Graphify map and starter skills, each after your yes.",
       "source": "./start-here"
     }
   ]

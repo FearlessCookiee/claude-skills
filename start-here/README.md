@@ -12,7 +12,11 @@ You install one skill and say *"start here"*. Claude asks you one question at a 
 - **a Graphify map** of the base folder, so every new chat reads one short report instead of all your files (this is what saves limits);
 - **seven starter skills**, bundled inside: right-skills-first, like-a-human, project-hub, full-analysis, supervisor, idea-analyst, grill-me.
 
-No Claude Code Projects on your account yet? It builds the closest thing: a chat Project, a pinned Coordinator chat that hands out ready prompts, one chat per task writing its result into the dashboard, and a weekly scheduled task.
+**Two scenarios, both complete.** Claude first checks whether your account has Claude Code Projects:
+- **Scenario A, you have Projects:** a project with a coordinator chat that starts a separate thread for every task.
+- **Scenario B, no Projects yet:** a chat Project with a pinned Coordinator chat that hands out ready prompts, one chat per task writing its result into the dashboard, and a weekly scheduled task.
+
+Both scenarios get the same dashboard, rules, memory, folder, map and skills.
 
 On the $20 plan it turns on **light mode**: one chat at a time, map first, dashboard by tabs, one weekly task, and a warning before anything heavy.
 
