@@ -11,17 +11,32 @@ A new user gets Claude and a blank page. After a month of trial and error, peopl
 
 ## The result must be exactly this (never substitute)
 
-At the end the user has the same working system an experienced user has, not a lighter copy:
+At the end the user has the same working system an experienced user has, not a lighter copy. There are two paths; the skill picks one in Step 1 (question 2) and never mixes them.
 
-1. **A Claude project** (in the Claude app: Projects → New project) for all their work, with the **project instructions** from Step 3 pasted in. Inside the project, each task runs in its **own thread** (a separate chat in the project). The project's main chat is the coordinator: it talks to the user, starts threads and reads their results. If the app offers project threads, use them; never replace them with "one long session" or with sub-agents.
-2. **The dashboard ("Pult") as a Claude Doc with tabs**: Main, What already exists, one tab per project, Loose ends, Feed, Ideas, How we work. It is a living document every thread reads first and writes one line to after each step. Not a local markdown file.
-3. **Project memory** (the project's memory, if it has one): an index, one document per subject, and the waiting list.
-4. **The base folder** on the computer, connected to the project, with emergency cards, the skills map, results per project, and the **Graphify map**.
-5. **The seven starter skills**, installed.
+**First ask:** "Open https://claude.ai/code. Is there **Projects** in the left panel (or under More)?" Yes → Path A. No → Path B, and tell the user in one line: Anthropic turns this on for accounts gradually, they can join the waitlist at https://claude.com/form/projects; when it arrives, the same skill moves them to Path A.
 
-Rules for this:
-- If you cannot do a step yourself (create the project, paste instructions, connect a folder, turn on a connector such as Claude Docs, install a skill in the app), **don't swap it for something you can do**. Stop and lead the user through it, one action at a time: "Press Projects → New project. Name it … . Done?" Then the next action.
-- A fallback (a markdown dashboard, memory as files) is allowed only when the user says the feature is not available on their plan or app, and you say plainly what is missing and how to add it later.
+### Path A: Claude Code Projects (coordinator + threads)
+1. **A project** in Claude Code (Projects → New project) with the **project instructions** from Step 3.
+2. The project's main chat is the **coordinator**: it talks to the user, starts a **thread** per task and reads the results. Never replace threads with "one long session" or with sub-agents.
+3. **The dashboard ("Pult") as a Claude Doc with tabs**: Main, What already exists, one tab per project, Loose ends, Feed, Ideas, How we work.
+4. **Project memory**: an index, one document per subject, the waiting list.
+5. **The base folder** connected to the project: emergency cards, skills map, results per project, the **Graphify map**.
+6. **The seven starter skills**, installed.
+
+### Path B: no Claude Code Projects (as close to Path A as possible)
+1. **A chat Project** on claude.ai (left panel → Projects → New project, name it "Pult" or the user's name for it) with the **project instructions** from Step 3 in its Instructions, and the coordinator instructions added (`kit/templates/coordinator.md`).
+2. **The dashboard ("Pult") as a Claude Doc with tabs** (same tabs as Path A), with the Claude Docs connector on, so every chat in the project can read it and write its own Feed line. If Docs can't be turned on: `PULT.md` uploaded to the project's files, and the user re-uploads it weekly (say so).
+3. **A pinned chat "Coordinator"** in the project. The user writes everything there. It gives the morning summary, keeps the Pult, and for every bigger task hands back a **ready prompt** to paste into a new chat in the same project (format in `kit/templates/coordinator.md`).
+4. **One chat per task** in the same project: these are the threads. Each one reads the Pult first, does one task, and ends with a **result line** written into the Pult → Feed itself (or, without Docs, a line the user pastes back to the Coordinator).
+5. **Memory**: the chat Project's memory if the account has it; otherwise `MEMORY.md` and `WAITING.md` in the base folder, which every chat reads via the folder.
+6. **The base folder** + **Graphify map** on the computer, opened through the Claude desktop app (folder access only to it).
+7. **One weekly scheduled task** (Scheduled in the desktop app): refresh the Graphify map, collect the week into the Pult Feed, list the two oldest loose ends.
+8. **The seven starter skills**, installed.
+9. **A one-screen guide for the user** (`kit/templates/how-to-use-path-b.md`) pinned in the Pult → How we work: what they do in the Coordinator, in a task chat, and once a week.
+
+Rules for both paths:
+- If you cannot do a step yourself (create the project, paste instructions, pin a chat, connect a folder, turn on a connector, install a skill), **don't swap it for something you can do**. Lead the user through it, one action at a time: "Press Projects → New project. Name it … . Done?" Then the next action.
+- A fallback (a markdown dashboard, memory as files) only when the user confirms the feature isn't available, and say plainly what is missing and how to add it later.
 - Don't ask the user to move sessions or folders around. Don't invent options they didn't ask for.
 
 ## Ground rules for this skill
@@ -37,7 +52,7 @@ Rules for this:
 Ask in this order; skip a question when the answer is already obvious from what the user said. Write each answer down in a short draft as you go.
 
 1. **Plan.** "Which Claude plan are you on: Pro ($20), Max ($100) or Max ($200)?" This sets the limit mode (see "Limit modes"). On Pro, say right away that light mode will be on and what it means in one line.
-2. **Where you work.** "Do you have the Claude desktop app on a computer, or only the browser/phone?" Recommended: desktop app + one base folder, phone for talking. Without a computer: build the dashboard and memory now; postpone the folder, cards and Graphify, and say so.
+2. **Where you work.** "Do you have the Claude desktop app on a computer?" Recommended: desktop app + one base folder, phone for talking. Then the Projects check above → Path A or Path B. Without a computer: build the project, the Pult and memory now; postpone the folder, cards and Graphify, and say so.
 3. **Who you are and the main goal now.** One or two lines in their words.
 4. **First money.** "What amount do you want to earn first, and by when?" (e.g. "$200 by March"). This becomes line 1 of the stop-list; every step is measured by it.
 5. **Projects.** For each project: name · what it is for · who the client is · where it lives (site, folder, repo, nothing yet).
@@ -62,8 +77,8 @@ BASE/
 Fill from `kit/templates/`: `emergency/*` → `EMERGENCY/`, `skills-map.md` → `SKILLS/0_WHICH_SKILLS_WHEN.md`, `graphifyignore` → `.graphifyignore`. Replace every `{{...}}`.
 
 ## Step 3. The Claude project and its instructions
-1. If the user has no project for this yet, lead them: "Press Projects → New project, name it (for example "My Pult"), and tell me when it's created." Work continues inside that project.
-2. Fill `kit/templates/project-instructions.md` from the answers. The stop-list goes first, in the user's words. Add the limit rules for their plan.
+1. If the user has no project for this yet, lead them: Path A → "claude.ai/code → Projects → New project"; Path B → "claude.ai → Projects → New project". Name it (for example "Pult"), and tell me when it's created. Path B: also create the chat "Coordinator" in it and pin it.
+2. Fill `kit/templates/project-instructions.md` from the answers (Path B: add `kit/templates/coordinator.md` under it). The stop-list goes first, in the user's words. Add the limit rules for their plan.
 3. Show the full text in the chat, ready to copy, and lead them: "Open the project settings → Instructions → paste this → save." If you can set instructions yourself with a tool, do so after a yes.
 4. Connect the base folder to the project (the app asks the user to approve it). Only this folder.
 
@@ -92,11 +107,11 @@ Install after the yes: Claude Code → copy each `kit/skills/<name>/` into `~/.c
 ## Step 7. Graphify map (required: this is what saves limits)
 Explain in two lines: Graphify builds a map of the base folder once, and every new chat reads its short report instead of all the files. Free, open source, runs locally. Then follow `kit/templates/emergency/2_GRAPHIFY.md` (now in `BASE/EMERGENCY/`) after a yes: install, first map, check. Warn before the first map how much limit it will cost (it reads the texts once). An empty new base is cheap: build the map now and refresh it weekly as files appear.
 
-## Step 8. One weekly task (optional, after a yes)
+## Step 8. One weekly task (after a yes; required on Path B)
 If the desktop app has scheduled tasks: one weekly task, e.g. Monday morning: refresh the Graphify map, collect the week into the dashboard Feed, list the two oldest loose ends. On Pro, weekly only, never daily.
 
 ## Step 9. Check, like a new person
-Start a new thread (chat) in the project and say "Good morning". It must: reread the instructions, read the Graphify report, give the morning summary (🔴 alarms · 🆕 new · ✋ waiting for you · 🕰 two oldest loose ends). Fix what didn't happen. Only then say "ready", and add the first line to the Feed: "{{date}} · system set up".
+Path A: start a new thread in the project; Path B: open the pinned Coordinator chat. Say "Good morning". It must: reread the instructions, read the Graphify report, give the morning summary (🔴 alarms · 🆕 new · ✋ waiting for you · 🕰 two oldest loose ends). Path B: also ask the Coordinator for one small task prompt, paste it into a new chat, and check that its Feed line lands in the Pult. Fix what didn't happen. Only then say "ready", and add the first line to the Feed: "{{date}} · system set up".
 
 ## Limit modes
 Ask the plan first; set the mode in the project instructions.
