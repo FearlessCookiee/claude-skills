@@ -1,6 +1,6 @@
 # {{Dashboard name}} (template)
 
-One document with tabs. Prefer a Claude Doc (tabs) if the Claude Docs connector is on; otherwise one file `{{BASE}}/DASHBOARD.md` with these sections.
+A Claude Doc with these tabs, in this order (required). Only if the user says Claude Docs cannot be turned on: one file `{{BASE}}/DASHBOARD.md` with these sections.
 
 ## Tab: Main
 - **Goal:** {{first money goal, deadline}}

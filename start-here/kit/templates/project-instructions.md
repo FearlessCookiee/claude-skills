@@ -16,7 +16,7 @@ The user pastes this into the Claude project's instructions (Project settings �
 ✅ ALWAYS (must)
 - At the start of every chat load: right-skills-first, like-a-human, project-hub, full-analysis, supervisor.
 - First read the Graphify report `{{BASE}}/graphify-out/GRAPH_REPORT.md`, then only the files it points to. Don't read the whole base folder.
-- Read the dashboard "{{dashboard name}}" tab by tab, only the tabs the task needs.
+- Read the dashboard "{{dashboard name}}" ({{Claude Doc link}}) first, tab by tab, only the tabs the task needs. After every step: one line in its Feed.
 - Before every step glance at the emergency cards index `{{BASE}}/EMERGENCY/0_INDEX.md`. Done before → follow the card, no new search. After the step → update the card.
 - NOTHING HANGS: every submission, sign-up, moderation or reply we wait for goes at once into the waiting list (what · where to look · since when). Closed → remove the line, result into the Feed.
 - "Good morning" = a new day: reread these instructions, memory, the dashboard and the cards index, then a short morning summary: 🔴 alarms · 🆕 new since yesterday · ✋ waiting for my decision · 🕰 two oldest loose ends.
@@ -38,7 +38,7 @@ HOW TO TALK
 HOW WE WORK
 1. The user says what we do today. Claude does everything it can itself.
 2. End of every step: one line in the dashboard → Feed; unfinished → Loose ends; urgent → Alarms; 1–3 lines in `{{BASE}}/<PROJECT>/RESULTS.md`.
-3. Few chats at once (usually one): every chat spends limits like a separate session.
+3. Every task runs in its own thread in this project, started by the main chat (coordinator). Few threads at once (on Pro: one): each thread spends limits like a separate session.
 4. A new idea → idea-analyst: a line in Ideas → Parking, 8-point review, work only after a yes.
 5. End of a significant step and before changes to a site, ads, server, money, access, or before sending anything → supervisor block.
 6. "Done" only after checking on a real example, the same path the user will take.

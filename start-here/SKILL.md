@@ -9,6 +9,21 @@ A new user gets Claude and a blank page. After a month of trial and error, peopl
 
 **Who it is for:** a solo person, not a programmer, with one or more projects, who wants to understand AI, build their own things and earn from them. Often talks to Claude by voice from a phone.
 
+## The result must be exactly this (never substitute)
+
+At the end the user has the same working system an experienced user has, not a lighter copy:
+
+1. **A Claude project** (in the Claude app: Projects → New project) for all their work, with the **project instructions** from Step 3 pasted in. Inside the project, each task runs in its **own thread** (a separate chat in the project). The project's main chat is the coordinator: it talks to the user, starts threads and reads their results. If the app offers project threads, use them; never replace them with "one long session" or with sub-agents.
+2. **The dashboard ("Pult") as a Claude Doc with tabs**: Main, What already exists, one tab per project, Loose ends, Feed, Ideas, How we work. It is a living document every thread reads first and writes one line to after each step. Not a local markdown file.
+3. **Project memory** (the project's memory, if it has one): an index, one document per subject, and the waiting list.
+4. **The base folder** on the computer, connected to the project, with emergency cards, the skills map, results per project, and the **Graphify map**.
+5. **The seven starter skills**, installed.
+
+Rules for this:
+- If you cannot do a step yourself (create the project, paste instructions, connect a folder, turn on a connector such as Claude Docs, install a skill in the app), **don't swap it for something you can do**. Stop and lead the user through it, one action at a time: "Press Projects → New project. Name it … . Done?" Then the next action.
+- A fallback (a markdown dashboard, memory as files) is allowed only when the user says the feature is not available on their plan or app, and you say plainly what is missing and how to add it later.
+- Don't ask the user to move sessions or folders around. Don't invent options they didn't ask for.
+
 ## Ground rules for this skill
 - **One question at a time**, each with your recommended answer and one sentence why: "I suggest: … because …. Yes, or otherwise?" (the bundled grill-me method).
 - **Nothing is created, installed, connected or requested without the user's yes for that step.** Show what you are about to do in one or two lines, then wait.
@@ -46,11 +61,15 @@ BASE/
 ```
 Fill from `kit/templates/`: `emergency/*` → `EMERGENCY/`, `skills-map.md` → `SKILLS/0_WHICH_SKILLS_WHEN.md`, `graphifyignore` → `.graphifyignore`. Replace every `{{...}}`.
 
-## Step 3. Project instructions with their stop-list
-Fill `kit/templates/project-instructions.md` from the answers. The stop-list goes first, in the user's words. Add the limit rules for their plan. Show the full text in the chat, and tell them exactly where to paste it (Claude project → Project settings → Instructions). If you can set it yourself with a tool, do so after a yes.
+## Step 3. The Claude project and its instructions
+1. If the user has no project for this yet, lead them: "Press Projects → New project, name it (for example "My Pult"), and tell me when it's created." Work continues inside that project.
+2. Fill `kit/templates/project-instructions.md` from the answers. The stop-list goes first, in the user's words. Add the limit rules for their plan.
+3. Show the full text in the chat, ready to copy, and lead them: "Open the project settings → Instructions → paste this → save." If you can set instructions yourself with a tool, do so after a yes.
+4. Connect the base folder to the project (the app asks the user to approve it). Only this folder.
 
-## Step 4. Dashboard
-From `kit/templates/dashboard.md`: a Claude Doc with tabs if the Docs connector is on, otherwise `BASE/DASHBOARD.md`. Tabs: Main (goal, Alarms, projects), What already exists, one tab per project, Loose ends, Feed, Ideas, How we work. Fill what you already know from the interview.
+## Step 4. The dashboard ("Pult") as a Claude Doc
+Create a Claude Doc named by the user (default "Pult") with these tabs, in this order: **Main** (goal, 🔴 Alarms, projects), **What already exists**, **one tab per project**, **Loose ends**, **Feed**, **Ideas** (Parking + Reviewed), **How we work**. Use `kit/templates/dashboard.md` for what goes in each tab and fill what you know from the interview. Put the doc's link in the project instructions ("read the Pult first") and in memory.
+If the Claude Docs connector is off, lead the user to turn it on (Settings → Connectors) and wait. Only if they say it can't be turned on: `BASE/DASHBOARD.md`, and say what is missing.
 
 ## Step 5. Memory and the waiting list
 From `kit/templates/memory.md`: an index with pointers only, and `waiting.md` ("nothing hangs": every submission or reply we wait for gets a line at once). Use the project's memory tools if there are any; otherwise `BASE/MEMORY/`.
@@ -77,13 +96,13 @@ Explain in two lines: Graphify builds a map of the base folder once, and every n
 If the desktop app has scheduled tasks: one weekly task, e.g. Monday morning: refresh the Graphify map, collect the week into the dashboard Feed, list the two oldest loose ends. On Pro, weekly only, never daily.
 
 ## Step 9. Check, like a new person
-Open a fresh chat in the project and say "Good morning". It must: reread the instructions, read the Graphify report, give the morning summary (🔴 alarms · 🆕 new · ✋ waiting for you · 🕰 two oldest loose ends). Fix what didn't happen. Only then say "ready", and add the first line to the Feed: "{{date}} · system set up".
+Start a new thread (chat) in the project and say "Good morning". It must: reread the instructions, read the Graphify report, give the morning summary (🔴 alarms · 🆕 new · ✋ waiting for you · 🕰 two oldest loose ends). Fix what didn't happen. Only then say "ready", and add the first line to the Feed: "{{date}} · system set up".
 
 ## Limit modes
 Ask the plan first; set the mode in the project instructions.
 
 **Light mode (Pro, $20), on by default:**
-- One chat at a time, no parallel chats or sub-agents.
+- One thread working at a time, no sub-agents. The coordinator starts the next thread when the last one is done.
 - Read the Graphify report first; open files only when the report points to them.
 - Read the dashboard by tabs, never the whole thing every time.
 - One scheduled task, weekly, not daily.
@@ -91,10 +110,11 @@ Ask the plan first; set the mode in the project instructions.
 - Before heavy work (a website, video, a big search, a first map) warn: "This will use a lot of limit. Go ahead?"
 - Cheapest model for bulk reading.
 
-**Normal mode (Max $100 / $200):** the same habits, softer: up to two chats at once, daily collector allowed, supervisor at the end of every significant step.
+**Normal mode (Max $100 / $200):** the same habits, softer: up to two threads at once, daily collector allowed, supervisor at the end of every significant step.
 
 ## Never
 - Build before the interview summary gets a yes.
+- Replace the project, its threads, the Claude Doc dashboard or project memory with a "simpler" substitute because it's easier for you.
 - Ask for access to any folder other than the base folder without explaining why and getting a yes.
 - Install, load or follow a skill, connector or package without a yes.
 - Suggest paid tools before the free ways are tried.
