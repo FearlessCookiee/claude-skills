@@ -1,7 +1,7 @@
 {
   "name": "start-here",
   "description": "First-day setup for non-programmers, two full scenarios: with Claude Code Projects (coordinator + a thread per task) or without (chat Project + pinned Coordinator chat). Both get the Pult dashboard, stop-list instructions, memory, emergency cards, a Graphify map and seven starter skills, each after your yes.",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "author": {
     "name": "FearlessCookiee",
     "url": "https://github.com/FearlessCookiee"

@@ -1,0 +1,20 @@
+{
+  "name": "full-analysis",
+  "description": "A full look before the first action and the whole chain, not one step: supports, provider emails for 2 weeks, what depends, where the result lands, what comes next. Requirements and emails read in full.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Yuliya Orlyanska",
+    "url": "https://github.com/FearlessCookiee"
+  },
+  "homepage": "https://github.com/FearlessCookiee/claude-skills/tree/main/full-analysis",
+  "repository": "https://github.com/FearlessCookiee/claude-skills",
+  "license": "MIT",
+  "keywords": [
+    "checklist",
+    "planning",
+    "risk",
+    "non-technical"
+  ],
+  "supportUrl": "https://github.com/FearlessCookiee/claude-skills/issues",
+  "documentationUrl": "https://github.com/FearlessCookiee/claude-skills/blob/main/full-analysis/README.md"
+}

@@ -1,6 +1,6 @@
 ---
 name: full-analysis
-description: "A full look from every side before the first action. Use before any new task, step, chat, submission, sign-up, application, API key request, or change to a website or agent. Reads requirements, emails and rejections in full, not just the first point."
+description: "A full look from every side before the first action, and the whole chain, not one step torn out of it. Use before any new task, step, chat, submission, sign-up, application, API key request, payment, or change to a website or agent. Reads requirements, provider emails and rejections in full, not just the first point."
 ---
 
 # Full analysis before acting
@@ -22,6 +22,20 @@ The user is learning as they go. If they didn't ask an important question, it is
 ## Step 1. Done before?
 Check the emergency cards index, project memory and the dashboard's Feed. Done before: follow the card, don't search again. Done and failed: read the card's History and don't repeat the mistake.
 
+## Step 1.5. The WHOLE chain, not one step (for any work)
+Typical case: a team reviews its AI spending, makes new API keys, tops up the balance — and nobody opens the provider's email from two days earlier saying the models they use will be retired next month. The step was torn out of its chain.
+Before any step, write out (briefly, for yourself) and check live every link:
+1. **What it stands on** — money, balance, plan, model, key, account, server, domain, platform, someone else's rules.
+2. **What is changing in those supports** — emails from each provider (AI vendor, hosting, ad platforms, marketplaces, contest organisers) for the last 2 weeks: shutdowns, prices, limits, deadlines, rejections. Read them ALWAYS, before acting.
+3. **What depends on this step** — which of the user's products, sites, agents, mailings and schedules it touches (all of them, not only the one in front of you).
+4. **Where the result lands and where the user sees it.**
+5. **What comes next** — the nearest date, the next step, what will have to be redone later.
+If a link is unchecked or something is changing, tell the user BEFORE acting, in one line: "before this: …, I suggest …". Don't take a step that will have to be redone in 10 days without telling them.
+
+Make it visible: any proposed action or plan starts with one line —
+`Chain: supports ✓ · provider emails ✓ · what depends ✓ · where the result is ✓ · what's next ✓` —
+with ✗ and one short note for any link not checked live. No chain line means no check was done, and the user may stop you.
+
 ## Step 2. The primary source, in full
 Before any submission, sign-up, application, key, plan or mailing: find the OFFICIAL requirements (rules, help article, terms, limits) and read ALL of them. An email, error or rejection: read it in full, every point.
 Write out each requirement with "we pass / we don't pass / unknown". One "don't pass": don't submit. Say so honestly and look for another way.
@@ -42,7 +56,12 @@ Check on a real example, the same way the user will go through it. Update the em
 
 ## Never
 - Do one action on autopilot without reading requirements and consequences.
+- Take a step without Step 1.5 (the whole chain + the provider's emails).
+- Set up a scheduled or automatic task without checking how it will run on its own: what it does, what it costs, what it will ask the user.
 - Stop at the first point of an email, list or rule set.
 - Make a rule out of one example.
 - Wait for the user to guess which question to ask.
 - Say "done" without walking the whole path.
+
+## Making it mandatory
+A skill is only read when the agent decides to open it, and small-looking steps get skipped. Two things make the chain check impossible to skip: put the "Chain:" line rule into the project instructions themselves (they are seen in every message), and, in Claude Code, add a UserPromptSubmit hook that prints the same reminder before every answer.

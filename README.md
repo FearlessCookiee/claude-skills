@@ -19,6 +19,7 @@ Already working with Claude across several projects, dozens of chats and schedul
 | [beautiful-website](./beautiful-website/SKILL.md) | A beautiful, alive website for non-designers on the first try: collect reference images and mood first, show 3 truly different directions in the chat, artistic generated background with real HTML text on top. Lists the mistakes that cost hours and checks readability, phone and right-to-left. |
 | [all-products-everywhere](./all-products-everywhere/SKILL.md) | Every product you built, in every profile, portfolio, site page and application: a checklist Claude walks through before saying "done", fills every free field and leaves you only what needs your face, password, key or money. |
 | [right-skills-first](./right-skills-first/SKILL.md) | A dispatcher before any task, not only code: what knowledge, data, access and skills the task needs, "to do this properly I need…", a search of skill catalogs, a full safety read of every candidate (source, license, every file), and install only after your yes. |
+| [full-analysis](./full-analysis/SKILL.md) | A full look before the first action, and the whole chain instead of one torn-out step: what it stands on, provider emails for the last two weeks, what depends on it, where the result lands, what comes next. Requirements and rejections read in full. Every proposed action starts with a visible "Chain:" line. |
 
 ## Before and after
 
@@ -58,7 +59,7 @@ npx skills add FearlessCookiee/claude-skills
 **By hand:** copy the skill folder into `~/.claude/skills/`
 ```
 git clone https://github.com/FearlessCookiee/claude-skills.git
-cp -r claude-skills/project-hub claude-skills/supervisor claude-skills/idea-analyst claude-skills/free-google-photos claude-skills/google-yandex-login claude-skills/beautiful-website claude-skills/all-products-everywhere claude-skills/right-skills-first claude-skills/start-here ~/.claude/skills/
+cp -r claude-skills/project-hub claude-skills/supervisor claude-skills/idea-analyst claude-skills/free-google-photos claude-skills/google-yandex-login claude-skills/beautiful-website claude-skills/all-products-everywhere claude-skills/right-skills-first claude-skills/start-here claude-skills/full-analysis ~/.claude/skills/
 ```
 
 **Claude.ai / Claude app:** zip a skill folder (for example `project-hub`) and upload it in Settings → Capabilities → Skills.
