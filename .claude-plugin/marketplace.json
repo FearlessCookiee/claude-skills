@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Claude skills for solo founders running many projects at once.",
-    "version": "1.9.0"
+    "version": "1.9.1"
   },
   "plugins": [
     {
@@ -45,7 +45,7 @@
     },
     {
       "name": "right-skills-first",
-      "description": "Before any task: what it needs, what is missing, find and vet good skills, install only with your yes.",
+      "description": "Before any task: what it needs, what is missing, and which skills would help, with a link and a safety note. Advice only: you install anything yourself.",
       "source": "./right-skills-first"
     },
     {

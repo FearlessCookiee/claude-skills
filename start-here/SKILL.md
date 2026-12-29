@@ -94,7 +94,7 @@ Show this list with one line each and ask which to install (recommend all seven)
 
 | Skill | What it does |
 |---|---|
-| right-skills-first | first in every chat: what the task needs, what is missing, finds skills, installs only with a yes |
+| right-skills-first | first in every chat: what the task needs, what is missing, recommends skills with a link, you install them yourself |
 | like-a-human | plain talk, no templates or lectures, honest "I don't know" |
 | project-hub | one dashboard for all projects, never "this doesn't exist" without checking |
 | full-analysis | a full look before any new step; requirements and emails read in full |
